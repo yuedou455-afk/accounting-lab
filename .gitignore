@@ -1,0 +1,11 @@
+# 本地密钥与测试文件——绝不进入提交包
+.env*
+*.key
+secrets*
+test_records/local/
+.DS_Store
+__pycache__/
+
+# deployment artifacts
+accounting_lab.zip
+*.zip

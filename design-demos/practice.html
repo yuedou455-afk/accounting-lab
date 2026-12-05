@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自己练 · Accounting Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="shared.css?v=10"><link rel="stylesheet" href="course.css?v=7"><link rel="stylesheet" href="practice.css?v=2"></head><body>
+<header class="site-header"><a class="brand" href="a-course.html">Accounting Lab</a><nav aria-label="主导航"><a href="a-course.html" data-page="home">首页</a><a href="b-tutorial.html?v=9" data-page="learn">跟着学</a><a href="practice.html" data-page="practice">自己练</a><a href="resources.html" data-page="resources">查资料</a><a href="exam.html" data-page="exam">历年真题</a></nav><button class="help ai-entry" id="openTutor"><span class="ai-spark" aria-hidden="true">✦</span>AI 会计助教</button></header>
+
+<main class="practice-shell">
+  <section id="centerView"></section>
+  <section id="topicView" hidden></section>
+
+  <section id="caseView" hidden>
+    <div class="w-top">
+      <button type="button" class="w-back" id="backTopic">← 专题</button>
+      <div class="w-title"><p class="crumb" id="wCrumb"></p><h1 id="wTitle"></h1></div>
+      <div class="w-nav">
+        <span class="w-progress" id="wProgress"></span>
+        <button type="button" id="casePrev">上一题</button>
+        <button type="button" id="caseNext">下一题</button>
+        <button type="button" id="caseListBtn">题目目录</button>
+      </div>
+    </div>
+    <div class="case-menu" id="caseMenu" hidden></div>
+
+    <div class="p-layout" id="pLayout">
+      <section class="p-main">
+        <article class="p-case">
+          <p id="pPrompt"></p>
+          <details class="p-openings" id="pOpenings" hidden><summary>题目给出的期初余额</summary><div id="pOpeningsBody"></div></details>
+        </article>
+
+        <p class="guide-line" id="guideLine"><button type="button" id="guideStart">不知道怎么开始？试试分步引导</button></p>
+        <div id="pWorkspace"></div>
+        <div id="pFeedback" class="p-feedback" hidden></div>
+      </section>
+
+      <aside class="p-ai" id="pAi" aria-label="AI 会计助教">
+        <div class="p-ai-head">
+          <span class="p-ai-title"><span class="ai-dot" id="pAiDot"></span>AI 会计助教</span>
+          <span class="p-ai-tools">
+            <button type="button" id="aiSettingsBtn" aria-label="AI 助教设置" title="设置">⚙</button>
+            <button type="button" id="aiCollapse" aria-label="收起 AI 助教">收起</button>
+          </span>
+        </div>
+        <div class="p-ai-body" id="pAiBody">
+          <div class="ai-connect" id="aiConnect" hidden>
+            <p>连接后，AI 会结合当前题目和你写下的分录，帮你起步、提示或诊断错因。</p>
+            <button type="button" id="connectBtn">连接 AI 助教</button>
+          </div>
+          <div class="ai-quick" id="aiQuick"></div>
+          <div class="p-ai-log" id="pAiLog"></div>
+          <div class="p-ai-ask">
+            <textarea id="pAiInput" rows="2" placeholder="写下你的问题"></textarea>
+            <button type="button" id="pAiSend">发送</button>
+          </div>
+          <p class="p-ai-status" id="pAiStatus" role="status"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <button type="button" class="p-ai-fab" id="pAiFab" aria-label="打开 AI 会计助教">✦ AI 助教</button>
+</main>
+
+<script src="courses-data.js?v=8"></script>
+<script src="practice-data.js?v=7"></script>
+<script src="practice-topics.js?v=1"></script>
+<script src="course-content.js"></script>
+<script src="course-content-b.js"></script>
+<script src="immersive-data.js?v=2"></script>
+<script src="../assets/ai.js?v=3"></script>
+<script src="../assets/selection.js?v=2"></script>
+<script src="course.js?v=11"></script>
+<script src="practice.js?v=3"></script>
+<script src="shared.js?v=9"></script>
+</body></html>

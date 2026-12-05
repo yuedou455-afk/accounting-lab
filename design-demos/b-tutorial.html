@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跟着学 · Accounting Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="shared.css?v=7"></head><body>
+<header class="site-header"><a class="brand" href="a-course.html">Accounting Lab</a><nav aria-label="主导航"><a href="a-course.html" data-page="home">首页</a><a href="b-tutorial.html?v=9" data-page="learn">跟着学</a><a href="practice.html" data-page="practice">自己练</a><a href="resources.html" data-page="resources">查资料</a><a href="exam.html" data-page="exam">历年真题</a></nav><button class="help ai-entry" id="openTutor"><span class="ai-spark" aria-hidden="true">✦</span>AI 会计助教</button></header>
+
+<main class="im-shell">
+  <div class="im-top"><span class="chapter" id="imChapter"></span><button type="button" class="toc-btn" id="imTocBtn">课程目录</button><span id="imPageNo"></span><span class="navbtns"><button type="button" class="nav" id="imPrevTop" aria-label="上一页">←</button><button type="button" class="nav primary" id="imNextTop" aria-label="下一页">→</button></span></div>
+  <div class="im-bar" aria-hidden="true"><span></span></div>
+  <div class="im-card" id="imCard"></div>
+  <div class="im-nav" id="imNav" aria-label="翻页"></div>
+</main>
+
+<div class="im-toc" id="imToc" aria-label="课程目录">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>课程目录</h2><button type="button" id="imTocClose" style="border:0;background:none;font-size:18px;color:#86868b">×</button></div>
+    <div id="imTocLinks"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const stamp = () => '?t=' + Date.now();
+  const css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = 'immersive.css' + stamp();
+  document.head.appendChild(css);
+  const files = ['courses-data.js', '../assets/ai.js', '../assets/selection.js', 'course-content.js', 'course-content-b.js', 'immersive-data.js', 'immersive.js', 'shared.js'];
+  let i = 0;
+  const next = () => {
+    if (i >= files.length) return;
+    const s = document.createElement('script');
+    s.src = files[i++] + stamp();
+    s.onload = next; s.onerror = next;
+    document.body.appendChild(s);
+  };
+  next();
+})();
+</script>
+</body></html>

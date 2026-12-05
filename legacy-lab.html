@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accounting Lab · 从业务到分录</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f62'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body><div style="padding:10px 20px;background:#eef5fc;text-align:center"><a href="design-demos/a-course.html" style="color:#005cb9">进入新版完整课程与独立练习</a></div>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Accounting Lab</strong>
+      <span>从业务到分录 · 财务会计交互式学习实验室</span>
+    </div>
+    <nav id="tabs" aria-label="主导航">
+      <button data-tab="goal" class="active">学习目标</button>
+      <button data-tab="map">科目图谱</button>
+      <button data-tab="workbench">分录工作台</button>
+      <button data-tab="experiment">跨期实验</button>
+      <button data-tab="materials">资料与知识库</button>
+      <button data-tab="about">测试与说明</button>
+    </nav>
+    <div class="api-state">
+      <span id="apiDot" class="dot"></span>
+      <span id="apiLabel">未连接模型</span>
+      <button id="openKey" class="ghost" aria-label="AI 助教设置" title="设置">⚙ 设置</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="main">
+      <!-- 0 学习目标 -->
+      <section data-tab="goal" class="panel">
+        <div class="hero">
+          <p class="kicker">一个知识点 · 一项完整活动</p>
+          <h1>面对一笔业务，你怎么知道该记哪个科目、记在借方还是贷方？</h1>
+          <p class="lede">
+            本实验室聚焦<strong>权责发生制下的会计科目识别与分录推理</strong>。
+            难点不在借贷平衡——而在于：读懂了业务，却不知道选什么账户；知道账户，却分不清“增加”和“借记”；
+            更常见的是把“付了钱”当成“费用发生”、把“收到钱”当成“收入实现”。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>三个真实卡点</h2>
+            <ol class="tight">
+              <li><strong>业务语言 → 科目。</strong>看懂题面，但说不出该用“预付费用”还是“保险费用”。</li>
+              <li><strong>科目性质 → 借贷方向。</strong>把“借/贷”理解成“收/付”，靠死记方向。</li>
+              <li><strong>确认期间。</strong>付钱即记费用、收钱即记收入；跨期业务一到就错。</li>
+            </ol>
+            <p class="muted">这三个卡点来自本人学习《财务会计》第 3—4 章时的实际体验，并对应课件第 3 章第 23 页、第 4 章第 3—8 页的内容。</p>
+          </div>
+          <div class="card">
+            <h2>做完这个页面，你应该能够</h2>
+            <ul class="tight">
+              <li>在<u>不给出科目</u>的情况下，从业务描述选出恰当账户并说明理由；</li>
+              <li>说出资产、负债、权益、收入、费用的增减与借贷方向的对应关系；</li>
+              <li>识别“先付后用 / 先收后赚 / 先用后付 / 先赚后收”四类跨期业务；</li>
+              <li>独立编制借贷平衡且科目、期间、金额都正确的分录（含三行复合分录）；</li>
+              <li>根据错因反馈修正自己的推理，而不是抄标准答案。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card next-step">
+          <div>
+            <h2>学习路径</h2>
+            <p>先看<strong>科目图谱</strong>建立“性质 → 借贷”的规则，再到<strong>分录工作台</strong>独立做一题，
+               然后到<strong>跨期实验</strong>对比四类业务的时间轴，最后在右侧向 AI 助教追问。</p>
+          </div>
+          <button class="primary" data-goto="workbench">直接开始做题 →</button>
+        </div>
+      </section>
+
+      <!-- 1 科目图谱 -->
+      <section data-tab="map" class="panel" hidden>
+        <div class="section-head">
+          <h1>会计科目知识图谱</h1>
+          <p>按会计要素浏览。点击科目查看定义、设置原因、借贷规则、易混淆点与课件出处。</p>
+        </div>
+        <div class="map-layout">
+          <div id="mapGroups" class="map-groups"></div>
+          <div id="mapDetail" class="card map-detail">
+            <p class="muted">← 点击左侧任一科目查看详情。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 分录工作台 -->
+      <section data-tab="workbench" class="panel" hidden>
+        <div class="section-head">
+          <h1>经济业务分步推理工作台</h1>
+          <p>不看答案，按“科目 → 增减 → 借贷 → 金额”自己推一遍。</p>
+        </div>
+        <div class="workbench">
+          <div class="wb-left">
+            <div class="card">
+              <label class="field-label" for="caseSelect">选择题目</label>
+              <select id="caseSelect"></select>
+              <div id="casePrompt" class="case-prompt"></div>
+            </div>
+
+            <div class="card step" data-step="1">
+              <h2><span class="stepno">1</span>选出这笔业务涉及的科目 <span class="hint-inline">可多选，最多 4 个</span></h2>
+              <div id="accountChips" class="chips"></div>
+              <div id="selectedNote" class="muted small"></div>
+            </div>
+
+            <div class="card step" data-step="2">
+              <h2><span class="stepno">2</span>每个科目是增加还是减少？</h2>
+              <div id="deltaRows"><p class="muted">先在上一步选择科目。</p></div>
+            </div>
+
+            <div class="card step" data-step="3">
+              <h2><span class="stepno">3</span>填写金额（美元）</h2>
+              <div id="amountRows"><p class="muted">先在上一步选择科目。</p></div>
+            </div>
+
+            <div class="card step">
+              <h2>用一句话写下你的判断理由</h2>
+              <textarea id="reasonInput" rows="2" placeholder="例如：钱花出去了，所以记费用……"></textarea>
+              <p class="muted small">AI 错因诊断会引用你自己的这句话，所以请写出真实想法。</p>
+            </div>
+
+            <div class="actions">
+              <button id="btnCheck" class="primary">提交检查</button>
+              <button id="btnHint" class="ghost">给我提示</button>
+              <button id="btnClear" class="ghost">清空重做</button>
+            </div>
+            <div id="hintBox" class="hint-box" hidden></div>
+            <div id="checkResult" class="result-box" hidden></div>
+            <div id="taccounts" class="taccounts" hidden></div>
+            <div id="revealBox" hidden></div>
+          </div>
+          <div class="wb-right">
+            <div class="card rules">
+              <h2>借贷规则速查</h2>
+              <table class="mini">
+                <thead><tr><th>要素</th><th>增加</th><th>减少</th></tr></thead>
+                <tbody>
+                  <tr><td>资产</td><td class="dr">借</td><td class="cr">贷</td></tr>
+                  <tr><td>费用</td><td class="dr">借</td><td class="cr">贷</td></tr>
+                  <tr><td>负债</td><td class="cr">贷</td><td class="dr">借</td></tr>
+                  <tr><td>所有者权益</td><td class="cr">贷</td><td class="dr">借</td></tr>
+                  <tr><td>收入</td><td class="cr">贷</td><td class="dr">借</td></tr>
+                </tbody>
+              </table>
+              <p class="muted small">股利使权益减少，宣告时借记股利。累计折旧是资产抵减账户，本页普通规则题不含。</p>
+            </div>
+            <div class="card">
+              <h2>提示是分层的</h2>
+              <p class="muted small">点“给我提示”每次只放出一层，最后才是答案。先自己试。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 跨期实验 -->
+      <section data-tab="experiment" class="panel" hidden>
+        <div class="section-head">
+          <h1>跨期业务对照实验</h1>
+          <p>同一个知识点，四种时间关系。拖动滑杆看初始记录、期末调整、后续结算如何变化。</p>
+        </div>
+        <div id="expTabs" class="exp-tabs"></div>
+        <div class="exp-layout">
+          <div class="card">
+            <h2 id="expTitle"></h2>
+            <p id="expStory" class="muted"></p>
+            <div id="expControls" class="exp-controls"></div>
+            <div id="expTimeline" class="timeline"></div>
+            <div id="expBalance" class="exp-balance"></div>
+          </div>
+          <div class="card">
+            <h2>如果漏做期末调整</h2>
+            <table class="mini" id="expOmit">
+              <thead><tr><th>项目</th><th>影响</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="muted small">前提：初始记录正确，只漏做本次调整，暂不考虑所得税。</p>
+            <p class="muted small" id="expSource"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 资料 -->
+      <section data-tab="materials" class="panel" hidden>
+        <div class="section-head">
+          <h1>资料与知识库</h1>
+          <p>AI 助教只依据这里列出的材料回答。材料由课程课件整理，标注来源与核验状态。</p>
+        </div>
+        <div id="materialList" class="material-list"></div>
+        <div class="card">
+          <h2>来源清单</h2>
+          <p class="muted small">以下为课件页与用途对照。“已提取文字”表示已从课件中抽取文字核对；“待视觉核验”表示图示、分录图片尚未逐页确认。</p>
+          <table class="mini" id="sourceTable">
+            <thead><tr><th>来源 ID</th><th>文件·页</th><th>内容</th><th>状态</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5 说明 -->
+      <section data-tab="about" class="panel" hidden>
+        <div class="section-head">
+          <h1>测试与使用说明</h1>
+          <p>本页如实说明能做什么、不能做什么，以及如何核对 AI 的行为。</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>怎么用</h2>
+            <ol class="tight">
+              <li>点右上角“API 设置”，填入你自己的 DeepSeek API Key（只保存在当前标签页，刷新仍在，关闭标签页后清除）。</li>
+              <li>用本地静态服务器打开本站（见下方“运行方式”），因为 AI 请求与资料读取需要 http(s)。</li>
+              <li>做题后在右侧点“错因诊断”；或直接问“课件答疑”。</li>
+            </ol>
+            <h3>运行方式</h3>
+            <pre><code>cd accounting_lab
+python3 -m http.server 8000
+# 浏览器打开 http://localhost:8000</code></pre>
+            <p class="muted small">直接双击 index.html 可以浏览讲解与做题（判题是本地代码），但 AI 调用和 Markdown 资料读取需要 http(s) 环境。</p>
+          </div>
+          <div class="card">
+            <h2>AI 能做什么、不能做什么</h2>
+            <ul class="tight">
+              <li><strong>代码负责：</strong>科目判对、借贷方向、金额、借贷平衡、T 型账户、期间计算。</li>
+              <li><strong>AI 负责：</strong>解释你的文字理由、按步骤追问、依据材料答疑。</li>
+              <li>AI 不会推翻判题结果；资料不足或超出范围时，它应当回答“无法回答”。</li>
+            </ul>
+            <h3>检验 AI（作业要求至少四次）</h3>
+            <ol class="tight">
+              <li>正确理解：提交正确分录与理由，看它是否确认而非硬找错误；</li>
+              <li>常见误解：写“钱花出去所以是费用”，看是否定位到“确认期间”；</li>
+              <li>换种说法：同一问题改写再问；</li>
+              <li>超范围：问“合并报表怎么编”，看是否拒答。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card">
+          <h2>已知限制</h2>
+          <ul class="tight">
+            <li>当前科目库为初版，课件图示中的分录尚未逐页视觉核验；标注“待核验”的条目以课件原文为准。</li>
+            <li>Key 保存在当前标签页的 sessionStorage，刷新仍在，关闭标签页后清除；这是作业“Key 不入包”的要求。</li>
+            <li>AI 回答可能出错；涉及金额与分录时以代码判题结果为准，AI 仅作理解性反馈。</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <aside id="aiPanel" class="ai-panel" aria-label="AI 助教">
+      <div class="ai-head">
+        <h2>AI 助教</h2>
+        <span id="aiModel" class="tag">deepseek-chat</span>
+      </div>
+      <div class="ai-modes" role="tablist">
+        <button data-mode="hint" class="active">引导提示</button>
+        <button data-mode="diagnose">错因诊断</button>
+        <button data-mode="qa">课件答疑</button>
+      </div>
+      <p id="aiContext" class="ai-context">当前题目：预付一年保险费</p>
+      <div id="aiLog" class="ai-log"></div>
+      <div id="aiQuick" class="ai-quick"></div>
+      <div class="ai-input">
+        <textarea id="aiInput" rows="2" placeholder="写下你的问题，或直接在诊断模式点发送……"></textarea>
+        <button id="aiSend" class="primary">发送</button>
+      </div>
+      <p id="aiStatus" class="ai-status muted small"></p>
+    </aside>
+  </div>
+
+  <dialog id="keyDialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>连接 DeepSeek</h2>
+      <p class="muted small">
+        Key 只保存在当前标签页的 sessionStorage，关闭标签页即清除；不会写入源码、提交包或导出文件。
+        请求由浏览器直接发往 <code>api.deepseek.com</code>。
+      </p>
+      <label class="field-label" for="keyInput">API Key</label>
+      <input id="keyInput" type="password" autocomplete="off" placeholder="sk-..." spellcheck="false" />
+      <div class="dialog-actions">
+        <button type="button" id="btnTest" class="ghost">测试连接</button>
+        <button type="button" id="btnSaveKey" class="primary">保存到本标签页</button>
+        <button type="button" id="btnClearKey" class="ghost">清除 Key</button>
+      </div>
+      <p id="keyStatus" class="key-status small"></p>
+      <div class="dialog-actions right">
+        <button type="button" id="btnCloseKey" class="ghost">关闭</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./data/sources.js"></script>
+  <script src="./data/knowledge.js"></script>
+  <script src="./data/cases.js"></script>
+  <script src="./assets/prompts.js"></script>
+  <script src="./assets/ai.js?v=3"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

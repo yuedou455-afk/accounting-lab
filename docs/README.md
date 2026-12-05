@@ -3,6 +3,9 @@
 《从业务到分录——财务会计交互式学习实验室》
 课程：《经济金融 AI 智能体设计与开源》阶段作业三
 
+- 线上地址：<https://yuedou455-afk.github.io/accounting-lab/>
+- 源码仓库：<https://github.com/yuedou455-afk/accounting-lab>
+
 ## 运行方式
 
 AI 调用与 Markdown 资料读取需要 http(s) 环境，请在项目根目录启动静态服务器：

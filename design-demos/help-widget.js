@@ -58,7 +58,7 @@
     $("#helpConnect").hidden = has;
     $("#helpChips").hidden = !has;
     updateChips();
-    status(has ? (AI.connState() === "ok" ? "已连接" : "可以提问") : "");
+    status(has ? (AI.connState() === "ok" ? "已连接" : (AI.remembered() ? "可以提问" : "可以提问 · Key 仅本次标签页有效")) : "");
   }
   function updateChips() {
     const box = $("#helpChips");

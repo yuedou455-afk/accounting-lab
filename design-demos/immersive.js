@@ -621,6 +621,7 @@
       refresh();
       returnFocus = document.activeElement;
       panel.classList.add("open");
+      if (AI.hasKey() && !AI.remembered()) status("当前 Key 仅本次标签页有效；点 ⚙ 可记住此设备。");
       $("#imQ").focus();
     }
     function closePanel() {

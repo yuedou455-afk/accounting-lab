@@ -43,7 +43,9 @@
           if (window.AIQuote) AIQuote.clear();
         }
         current = p; renderTabs(); renderPaper();
-        status(AI.hasKey() ? (AI.connState() === "ok" ? "已连接" : "可以提问") : "点「设置」连接 AI 助教");
+        status(AI.hasKey()
+      ? (AI.connState() === "ok" ? "已连接" : (AI.remembered() ? "可以提问" : "可以提问 · Key 仅本次标签页有效"))
+      : "点「设置」连接 AI 助教");
       });
       box.appendChild(b);
     });
@@ -275,7 +277,9 @@
       panel.classList.add("flash");
       setTimeout(() => { panel.classList.remove("flash"); $("#aiQuestion").focus({ preventScroll: true }); }, 300);
     };
-    status(AI.hasKey() ? (AI.connState() === "ok" ? "已连接" : "可以提问") : "点「设置」连接 AI 助教");
+    status(AI.hasKey()
+      ? (AI.connState() === "ok" ? "已连接" : (AI.remembered() ? "可以提问" : "可以提问 · Key 仅本次标签页有效"))
+      : "点「设置」连接 AI 助教");
   }
 
   document.addEventListener("DOMContentLoaded", () => {

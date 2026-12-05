@@ -702,6 +702,7 @@
       if (S.view !== "case") { showHint("先在专题中选择一道题目，AI 会结合题目与你的作答回答。"); return; }
       if (window.innerWidth <= 900) $("#pAi").classList.add("open");
       else { $("#pLayout").classList.remove("ai-hidden"); setFAB(); }
+      if (!AI.remembered()) aiStatus("当前 Key 仅本次标签页有效；点 ⚙ 可记住此设备。");
       $("#pAiInput").focus();
     };
     $("#pAiSend").onclick = () => {

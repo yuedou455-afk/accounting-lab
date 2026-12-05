@@ -60,6 +60,16 @@ window.AI = (function () {
     if (location.protocol === "file:") return "当前页面是用 file:// 打开的，部分浏览器不允许跨会话保存；请改用 http://localhost:8000 打开。";
     return "";
   }
+  function storageInfo() {
+    let localOk = false;
+    try {
+      const probe = "__acctlab_probe__";
+      localStorage.setItem(probe, "1");
+      localOk = localStorage.getItem(probe) === "1";
+      localStorage.removeItem(probe);
+    } catch (e) { localOk = false; }
+    return { origin: location.protocol === "file:" ? "file://" : location.host, localOk, remembered: remembered(), has: hasKey() };
+  }
   function remembered() {
     try { return localStorage.getItem(REMEMBER) === "1" && !!localStorage.getItem(KEY_LOCAL); }
     catch (e) { return false; }
@@ -333,9 +343,11 @@ window.AI = (function () {
     const setStatus = (t, bad) => { const el = $("#aiSetStatus"); el.textContent = t || ""; el.className = "status" + (bad ? " bad" : ""); };
     function refreshCurrent() {
       const hint = storageHint();
-      if (!hasKey()) { $("#aiSetCurrent").textContent = "当前未配置 AI 助教。" + (hint ? " " + hint : ""); return; }
+      const info = storageInfo();
+      const where = "当前页面：" + info.origin + (info.localOk ? "；本设备存储可用" : "；浏览器阻止了本设备存储（无痕/站点数据限制）");
+      if (!hasKey()) { $("#aiSetCurrent").textContent = "当前未配置 AI 助教。" + (hint ? " " + hint : "") + " " + where; return; }
       const state = conn === "ok" ? "已连接" : conn === "error" ? "连接异常" : "已保存，尚未测试";
-      $("#aiSetCurrent").textContent = "当前 Key：" + maskedKey() + "（" + (remembered() ? "本设备记住，刷新后仍有效" : "仅本次标签页") + "）· " + state + (hint ? " " + hint : "");
+      $("#aiSetCurrent").textContent = "当前 Key：" + maskedKey() + "（" + (remembered() ? "本设备记住，刷新后仍有效" : "仅本次标签页") + "）· " + state + "。" + (hint ? " " + hint : "") + " " + where;
     }
     function open() {
       refreshCurrent();
@@ -427,7 +439,7 @@ window.AI = (function () {
 
   return {
     getKey, setKey, setRemember, remembered, clearKey, hasKey, maskedKey,
-    setConnState, connState, dotClass, storageHint,
+    setConnState, connState, dotClass, storageHint, storageInfo,
     callModel, extractSources, stripSourceMarkers, testConnection,
     renderMarkdown, renderAnswer, mountSettings, ensureStyles,
     MODEL, ENDPOINT

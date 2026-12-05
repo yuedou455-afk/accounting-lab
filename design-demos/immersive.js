@@ -799,7 +799,7 @@
     $("#imTocBtn").addEventListener("click", openToc);
     $("#imToc").addEventListener("click", e => { if (e.target === $("#imToc")) closeToc(); });
     $("#imTocClose").addEventListener("click", closeToc);
-    $("#openTutor").addEventListener("click", () => { initHelp(); $("#imHelp").classList.add("open"); });
+    $("#openTutor").addEventListener("click", () => { initHelp(); help.open(); });
     window.addEventListener("popstate", () => fromURL(false));
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") { closeToc(); $("#imHelp")?.classList.remove("open"); return; }

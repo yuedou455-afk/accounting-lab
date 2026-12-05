@@ -555,7 +555,7 @@
     panel.className = "im-help";
     panel.id = "imHelp";
     panel.innerHTML = `
-      <div class="hd"><b>AI 会计助教</b><span class="im-tools"><button type="button" id="imSettingsBtn" aria-label="AI 助教设置" title="设置">⚙</button><button type="button" id="imHelpClose" aria-label="关闭">×</button></span></div>
+      <div class="hd"><b>AI 会计助教</b><span class="im-tools"><button type="button" id="imExpand" aria-label="放大助教窗口" title="放大窗口">⤢</button><button type="button" id="imSettingsBtn" aria-label="AI 助教设置" title="设置">⚙</button><button type="button" id="imHelpClose" aria-label="关闭">×</button></span></div>
       <div class="im-connect" id="imConnect" hidden>
         <p>连接后，AI 会结合当前页、题目、你的判断和实验参数回答，不用你重复描述。</p>
         <button type="button" id="imConnectBtn">连接 AI 助教</button>
@@ -568,6 +568,20 @@
     document.body.appendChild(panel);
     const quoteBar = window.AIQuote ? AIQuote.attach($("#imAsk")) : null;
     const settings = AI.mountSettings({ onSaved: refresh, onCleared: refresh });
+    let wide = false;
+    try { wide = localStorage.getItem("acctlab.tutor.wide.learn") === "1"; } catch (e) {}
+    const applyWide = on => {
+      panel.classList.toggle("wide", on);
+      $("#imExpand").textContent = on ? "⤡" : "⤢";
+      $("#imExpand").title = on ? "还原窗口" : "放大窗口";
+      $("#imExpand").setAttribute("aria-label", on ? "还原助教窗口" : "放大助教窗口");
+    };
+    applyWide(wide);
+    $("#imExpand").onclick = () => {
+      wide = !wide;
+      applyWide(wide);
+      try { localStorage.setItem("acctlab.tutor.wide.learn", wide ? "1" : "0"); } catch (e) {}
+    };
 
     const status = t => { $("#imStatus").textContent = t || ""; };
     let returnFocus = null;

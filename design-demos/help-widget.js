@@ -8,6 +8,10 @@
   const css = `
   .help-fab{position:fixed;right:22px;top:84px;width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 120px);background:#fff;border:1px solid #dfe4ea;border-radius:16px;box-shadow:0 18px 60px #00000026;z-index:40;display:none;flex-direction:column;padding:14px}
   .help-fab.open{display:flex}
+  .help-fab.wide{width:min(780px,calc(100vw - 32px))}
+  .help-fab.wide .log{max-height:none}
+  .help-fab.wide .msg .bubble{font-size:14.5px;line-height:1.82}
+  @media(max-width:700px){.help-fab.wide{left:10px;right:10px;top:auto;bottom:10px;width:auto}}
   .help-fab .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
   .help-fab .hd b{font-size:15px;display:flex;align-items:center;gap:7px}
   .help-fab .hd .ai-dot{width:8px;height:8px;border-radius:50%;background:#c3c3c8;display:inline-block}
@@ -37,7 +41,7 @@
   panel.className = "help-fab";
   panel.setAttribute("aria-label", "AI 会计助教");
   panel.innerHTML = `
-    <div class="hd"><b><span class="ai-dot" id="helpDot"></span>AI 会计助教</b><span class="tools"><button type="button" id="helpSettings" aria-label="AI 助教设置" title="设置">⚙</button><button type="button" id="helpClose" aria-label="关闭">×</button></span></div>
+    <div class="hd"><b><span class="ai-dot" id="helpDot"></span>AI 会计助教</b><span class="tools"><button type="button" id="helpExpand" aria-label="放大助教窗口" title="放大窗口">⤢</button><button type="button" id="helpSettings" aria-label="AI 助教设置" title="设置">⚙</button><button type="button" id="helpClose" aria-label="关闭">×</button></span></div>
     <div class="connect" id="helpConnect" hidden>连接后，我会结合当前页面和你选中的文字回答。<button type="button" id="helpConnectBtn">连接 AI 助教</button></div>
     <div class="log" id="helpLog"></div>
     <div class="chips" id="helpChips"></div>
@@ -51,6 +55,20 @@
   const quoteBar = window.AIQuote ? AIQuote.attach(panel.querySelector(".ask")) : null;
   const status = t => { $("#helpStatus").textContent = t || ""; };
   const settings = AI.mountSettings({ onSaved: refresh, onCleared: refresh });
+  let wide = false;
+  try { wide = localStorage.getItem("acctlab.tutor.wide.help") === "1"; } catch (e) {}
+  const applyWide = on => {
+    wide = on;
+    panel.classList.toggle("wide", on);
+    $("#helpExpand").textContent = on ? "⤡" : "⤢";
+    $("#helpExpand").title = on ? "还原窗口" : "放大窗口";
+    $("#helpExpand").setAttribute("aria-label", on ? "还原助教窗口" : "放大助教窗口");
+  };
+  $("#helpExpand").addEventListener("click", () => {
+    applyWide(!wide);
+    try { localStorage.setItem("acctlab.tutor.wide.help", wide ? "1" : "0"); } catch (e) {}
+  });
+  applyWide(wide);
 
   function refresh() {
     const has = AI.hasKey();

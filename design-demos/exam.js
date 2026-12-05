@@ -247,8 +247,27 @@
     status("已连接");
   }
 
+  let tutorWide = false;
+  try { tutorWide = localStorage.getItem("acctlab.tutor.wide.exam") === "1"; } catch (e) {}
+  function applyTutorWide(on) {
+    tutorWide = on;
+    const panel = document.querySelector(".tutor");
+    if (!panel) return;
+    panel.classList.toggle("expanded", on);
+    const btn = $("#aiExpand");
+    if (btn) {
+      btn.textContent = on ? "⤡" : "⤢";
+      btn.title = on ? "还原窗口" : "放大窗口";
+      btn.setAttribute("aria-label", on ? "还原助教窗口" : "放大助教窗口");
+    }
+  }
   function initTutor() {
     refreshDot();
+    applyTutorWide(tutorWide);
+    $("#aiExpand").addEventListener("click", () => {
+      applyTutorWide(!tutorWide);
+      try { localStorage.setItem("acctlab.tutor.wide.exam", tutorWide ? "1" : "0"); } catch (e) {}
+    });
     const helpBtn = document.getElementById("openTutor");
     if (helpBtn) helpBtn.addEventListener("click", () => {
       const panel = document.querySelector(".tutor");

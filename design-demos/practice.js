@@ -683,13 +683,29 @@
     const hidden = $("#pLayout").classList.contains("ai-hidden");
     $("#pAiFab").style.display = S.view === "case" && (hidden || window.innerWidth <= 900) ? "block" : "none";
   }
+  let aiWide = false;
+  try { aiWide = localStorage.getItem("acctlab.tutor.wide.practice") === "1"; } catch (e) {}
+  function applyAiWide(on) {
+    aiWide = on;
+    $("#pAi").classList.toggle("expanded", on);
+    $("#aiExpand").textContent = on ? "⤡" : "⤢";
+    $("#aiExpand").title = on ? "还原窗口" : "放大窗口";
+    $("#aiExpand").setAttribute("aria-label", on ? "还原助教窗口" : "放大助教窗口");
+  }
   function initChrome() {
+    applyAiWide(aiWide);
+    $("#aiExpand").onclick = () => {
+      applyAiWide(!aiWide);
+      try { localStorage.setItem("acctlab.tutor.wide.practice", aiWide ? "1" : "0"); } catch (e) {}
+      if (aiWide && window.innerWidth <= 900) $("#pAi").classList.add("open");
+    };
     $("#backTopic").onclick = () => openTopic(S.topicId);
     $("#casePrev").onclick = () => { const t = topicById(S.topicId), i = t.cases.indexOf(S.caseId); if (i > 0) openCase(t.cases[i - 1]); };
     $("#caseNext").onclick = () => { const t = topicById(S.topicId), i = t.cases.indexOf(S.caseId); if (i < t.cases.length - 1) openCase(t.cases[i + 1]); };
     $("#caseListBtn").onclick = () => { $("#caseMenu").hidden = !$("#caseMenu").hidden; };
     $("#guideStart").onclick = () => { const s = session(S.caseId); s.guidedActive = true; s.guided = null; renderCase(); };
     $("#aiCollapse").onclick = () => {
+      if (aiWide) applyAiWide(false);
       if (window.innerWidth <= 900) { $("#pAi").classList.remove("open"); return; }
       $("#pLayout").classList.add("ai-hidden"); setFAB();
     };

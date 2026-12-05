@@ -228,6 +228,10 @@ button,input,textarea,select{font:inherit}
 
 .im-help{position:fixed;right:22px;top:84px;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 120px);background:#fff;border:1px solid #dfe4ea;border-radius:16px;box-shadow:0 18px 60px #00000026;z-index:32;display:none;flex-direction:column;padding:14px}
 .im-help.open{display:flex}
+.im-help.wide{width:min(780px,calc(100vw - 32px))}
+.im-help.wide .log{max-height:none}
+.im-help.wide .msg .bubble{font-size:14.5px;line-height:1.82}
+@media(max-width:760px){.im-help.wide{left:10px;right:10px;width:auto}}
 .im-help .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .im-help .hd b{font-size:15px}
 .im-help .hd button{border:0;background:none;font-size:16px;color:#86868b}
